@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="J P Surgicals, Amritsar - Surgical and Healthcare Equipments and medical disposables. Contact us for product enquiries.">
+<title>J P Surgicals | Surgical & Healthcare Supplies</title>
+
+<style>
+:root {
+  --blue: #0756a5;
+  --dark: #10345a;
+  --light: #eef6ff;
+  --green: #159b60;
+  --white: #ffffff;
+  --text: #26384a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: #f7faff;
+  line-height: 1.6;
+}
+
+header {
+  background: white;
+  padding: 15px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 12px #00000010;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: var(--blue);
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.logo span { color: var(--dark); }
+
+nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 600;
+}
+
+nav a:hover { color: var(--blue); }
+
+.hero {
+  background: linear-gradient(120deg, #063d78, #1479c9);
+  color: white;
+  padding: 85px 7%;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: auto;
+  font-size: 18px;
+  color: #e4f2ff;
+}
+
+.hero-buttons {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 23px;
+  border-radius: 7px;
+  background: white;
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.btn.green {
+  background: var(--green);
+  color: white;
+}
+
+.btn.blue {
+  background: var(--blue);
+  color: white;
+}
+
+.section {
+  padding: 65px 7%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-title h2 {
+  font-size: 32px;
+  color: var(--dark);
+}
+
+.section-title p { color: #66788a; }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.feature {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 18px #163d6410;
+}
+
+.feature .emoji { font-size: 35px; }
+
+.feature h3 {
+  color: var(--blue);
+  margin: 10px 0;
+}
+
+#products { background: var(--light); }
+
+.filters {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.filters button {
+  padding: 10px 18px;
+  border: 1px solid #c5d9ed;
+  background: white;
+  color: var(--blue);
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.filters button.active {
+  background: var(--blue);
+  color: white;
+}
+
+.search {
+  display: block;
+  width: min(100%, 450px);
+  margin: 0 auto 30px;
+  padding: 13px;
+  border: 1px solid #cbd9e8;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.product {
+  background: white;
+  border-radius: 12px;
+  padding: 23px;
+  box-shadow: 0 4px 18px #163d6410;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-icon {
+  height: 105px;
+  display: grid;
+  place-items: center;
+  background: #edf6ff;
+  border-radius: 9px;
+  font-size: 52px;
+}
+
+.product h3 {
+  color: var(--dark);
+  margin: 15px 0 5px;
+}
+
+.product p {
+  color: #697c8f;
+  font-size: 14px;
+  flex: 1;
+  margin-bottom: 15px;
+}
+
+.product .btn { text-align: center; }
+
+.empty {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 30px;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.about h2 {
+  color: var(--dark);
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.about-panel {
+  background: #e5f2ff;
+  border-radius: 15px;
+  padding: 35px;
+  font-size: 50px;
+  text-align: center;
+}
+
+.contact {
+  background: #eaf4ff;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.contact-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.contact-card h3 {
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+
+.contact-card a {
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+
+footer {
+  background: #102e4e;
+  color: white;
+  text-align: center;
+  padding: 25px 7%;
+}
+
+footer p { margin: 5px; }
+
+.whatsapp-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #20b968;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 14px 18px;
+  border-radius: 40px;
+  box-shadow: 0 4px 15px #0003;
+  z-index: 20;
+}
+
+@media(max-width:700px) {
+  header { justify-content: center; }
+  nav { justify-content: center; gap: 14px; }
+  .hero { padding: 65px 6%; }
+  .section { padding: 48px 6%; }
+  .about { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">J P <span>SURGICALS</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Welcome to J P Surgicals</h1>
+  <p>
+    Your destination for surgical and
+    Healthcare equipments and medical disposables
+    in Amritsar, Punjab.
+  </p>
+  <div class="hero-buttons">
+    <a href="#products" class="btn">Explore Products</a>
+    <a href="#" class="btn green" id="heroWhatsApp">
+      Enquire on WhatsApp
+    </a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-title">
+    <h2>What We Offer</h2>
+    <p>Explore our medical and healthcare product categories.</p>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <div class="emoji">🩺</div>
+      <h3>Surgical and healthcare equipments</h3>
+      <p>Browse instruments for use.</p>
+    </div>
+    <div class="feature">
+      <div class="emoji">🏥</div>
+      <h3>Orthopedic Range</h3>
+      <p>Explore equipment and essentials.</p>
+    </div>
+    <div class="feature">
+      <div class="emoji">🧤</div>
+      <h3>Medical Disposables</h3>
+      <p>Browse everyday medical consumables.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="section-title">
+    <h2>Our Product Catalogue</h2>
+    <p>Select a product to enquire about availability and pricing.</p>
+  </div>
+
+  <input
+    type="search"
+    class="search"
+    id="search"
+    placeholder="Search products..."
+    aria-label="Search products"
+  >
+
+  <div class="filters">
+    <button class="active" data-category="All">All</button>
+    <button data-category="Surgical Equipments">Instruments</button>
+    <button data-category="Orthopedic Range">Equipment</button>
+    <button data-category="Medical Disposables">Disposables</button>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="section" id="about">
+  <div class="about">
+    <div>
+      <h2>About J P Surgicals</h2>
+      <p>
+        J P Surgicals is a surgical and hospital supplies
+        business based in Amritsar, Punjab.
+      </p>
+      <br>
+      <p>
+        We provide a catalogue of surgical instruments,
+        hospital equipment and medical disposables.
+        Contact us to enquire about products, availability
+        and pricing.
+      </p>
+      <br>
+      <a href="#contact" class="btn blue">Contact Our Shop</a>
+    </div>
+    <div class="about-panel">🏥 🩺 🧤</div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="section-title">
+    <h2>Contact J P Surgicals</h2>
+    <p>Get in touch for product enquiries.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h3>📍 SHOP LOCATION </h3>
+      <p>Amritsar, Punjab, India</p>
+      <p> SHOP NO.5, NAGINA AVENUE, MAJITHA ROAD, AMRITSAR</p>
+    </div>
+
+    <div class="contact-card">
+      <h3>📞 Phone / WhatsApp</h3>
+      <p id="phoneDisplay">9876178298</p>
+      <a href="#" id="contactWhatsApp">Send WhatsApp Enquiry</a>
+    </div>
+
+    <div class="contact-card">
+      <h3>🕒 Business Hours</h3>
+      <p>10 AM-9 PM</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>J P Surgicals</strong></p>
+  <p>Amritsar, Punjab, India</p>
+  <p>© <span id="year"></span> J P Surgicals. All rights reserved.</p>
+</footer>
+
+<a class="whatsapp-float" id="floatingWhatsApp"
+   href="#" aria-label="Contact J P Surgicals on WhatsApp">
+  ☎ WhatsApp
+</a>
+
+<script>
+// ====================================
+// EDIT YOUR SHOP DETAILS HERE
+// ====================================
+
+// Enter your WhatsApp number with country code.
+// Example format:919876178298
+// Do not include + or spaces.
+
+const WHATSAPP_NUMBER = "9876178298";
+
+const SHOP_NAME = "J P Surgicals";
+
+// Edit the products below to match your actual stock.
+const products = [
+  {
+    name: "BP MONITOR",
+    category: "Surgical Instruments",
+    description: "Enquire about Digital and manual."
+  }, 
+  {
+    name: "Heating Pads and hot water bottles",
+    category: "Surgical Instruments",
+    description: "Enquire about digital water bottles and pads."
+  }, 
+  {
+    name: "Thermometer",
+    category: "Surgical Instruments",
+    description: "Enquire about adultv and pedreatric thermometers."
+  }, 
+{
+    name: "Nebulizers",
+    category: "Surgical Instruments",
+    description: "Enquire about available different nebulizers."
+  },
+{
+    name: "air mattress",
+    category: "Hospital Equipment",
+    icon: "📟",
+    description: "Enquire about comfort with back healing."
+  },
+  {
+    name: "belts",
+    category: "Surgical Instruments",
+    description: "Enquire about available belts like abdominal, ls belts."
+  },
+  {
+    name: "Wrist Wrap",
+    category: "Hospital Equipment",
+    description: "Enquire about when your wrist hurts."
+  },
+  {
+    name: "Hot and Cold pack",
+    category: "Hospital Equipment",
+    description: "Enquire about medical equipment."
+  },
+  {
+    name: "knee caps and arm slings",
+    category: "Surgical Instruments",
+    description: "Enquire about available knee supporters and arm supporters."
+  },
+  {
+    name: "neck collar",
+    category: "Surgical Instruments",
+    description: "Enquire about neck suporter help while u travel, travel pillow,cervical collar."
+  },
+  {
+    name: "Respiratory Exerciser",
+    category: "Surgical Instruments",
+    description: "Enquire when needed."
+  },
+  {
+    name: "Suction Machine",
+    category: "Surgical Instruments",
+    description: "Enquire about available portable and other types of suction machines."
+  },
+  {
+    name: "Walker",
+    category: "Surgical Instruments",
+    description: "Enquire about available types like foldable,non foldable."
+  }
+  {
+    name: "Commode Chair",
+    category: "Surgical Instruments",
+    description: "Enquire about available types like foldable, wheel commode chair."
+  },
+  {
+    name: "steamers",
+    category: "Surgical Instruments",
+    description: "Enquire about available different steamers portsble available."
+  },
+  {
+    name: "hemoglobin check",
+    category: "Surgical Instruments",
+    description: "Enquire about heamoglobin rush."
+  },
+  {
+    name: "lancets",
+    category: "Surgical Instruments",
+    description: "Enquire about available when blood glucose needs monitoring."
+  },
+  {
+    name: "Comforter pillow",
+    category: "Hospital Equipment",
+    description: "Enquire about pillows when neck screams help."
+  },
+  {
+    name: "Wheelchairs",
+    category: "Hospital Equipment",
+    icon: "♿",
+    description: "Enquire about wheelchair availability."
+  },
+  {
+    name: "Bed Pans",
+    category: "Hospital Equipment",
+    description: "Enquire about BED PANS used in hospitals."
+  },
+  {
+    name: "breast pump",
+    category: "Hospital Equipment",
+    description: "Enquire about meternity items manual and electric."
+  },
+  {
+    name: "Fetal doppler",
+    category: "Hospital Equipment",
+    description: "Enquire about medical maternity items."
+  },
+  {
+    name: "Electric Heating pads",
+    category: "Hospital Equipment",
+    description: "Enquire about different heating pads."
+  },
+  {
+    name: "back supporter",
+    category: "Hospital Equipment",
+    description: "Enquire about Bed comforter, chair back cushion."
+  },
+  {
+    name: "Oximeters",
+    category: "Hospital Equipment",
+    icon: "📟",
+    description: "Enquire about medical monitoring equipment."
+  },
+   {
+    name: "Medical Gloves",
+    category: "Medical Disposables",
+    icon: "",
+    description: "Enquire about available Gloves."
+  },
+   {
+    name: "Diapers and On beds underpads",
+    category: "Medical Disposables",
+    icon: "🧤",
+    description: "Enquire about availablity."
+  },
+   {
+    name: "Wet Wipes",
+    category: "Medical Disposables",
+    icon: "🧤",
+    description: "Enquire about wet wipes needed for pedreatics."
+  },
+  {
+    name: "Sanitizers",
+    category: "Medical Disposables",
+    icon: "🧤",
+    description: "Enquire about available Sanitizers."
+  },
+  {
+    name: "Surgical Masks",
+    category: "Medical Disposables",
+    icon: "😷",
+    description: "Enquire about available masks."
+  },
+  {
+    name: "glucostrips",
+    category: "Medical Disposables",
+    icon: "💉",
+    description: "Enquire about available disposable strips."
+  }
+  {
+    name: "Medical Syringes",
+    category: "Medical Disposables",
+    icon: "💉",
+    description: "Enquire about available syringes."
+  },
+];
+
+// ====================================
+// WEBSITE FUNCTIONS
+// ====================================
+
+function whatsappLink(message) {
+  return "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(message);
+}
+
+function askAbout(productName) {
+  if (!/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
+    alert("Please add your correct WhatsApp number in the website code first.");
+    return;
+  }
+
+  const message = "Hello " + SHOP_NAME +
+    ", I would like to enquire about " + productName + ".";
+  window.open(whatsappLink(message), "_blank");
+}
+
+let activeCategory = "All";
+
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  const search = document.getElementById("search")
+    .value.toLowerCase().trim();
+
+  const filtered = products.filter(product => {
+    const categoryMatch = activeCategory === "All" ||
+      product.category === activeCategory;
+
+    const searchMatch = product.name.toLowerCase().includes(search) ||
+      product.category.toLowerCase().includes(search);
+
+    return categoryMatch && searchMatch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<p class="empty">No matching products found.</p>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(product => `
+    <article class="product">
+      <div class="product-icon">${product.icon}</div>
+      <h3>${product.name}</h3>
+      <p>${product.description}</p>
+      <button class="btn blue enquire"
+        data-product="${encodeURIComponent(product.name)}">
+        Enquire on WhatsApp
+      </button>
+    </article>
+  `).join("");
+}
+
+document.getElementById("productGrid")
+  .addEventListener("click", function(event) {
+    const button = event.target.closest(".enquire");
+    if (button) {
+      askAbout(decodeURIComponent(button.dataset.product));
+    }
+  });
+
+document.querySelectorAll(".filters button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filters button")
+      .forEach(item => item.classList.remove("active"));
+
+    button.classList.add("active");
+    activeCategory = button.dataset.category;
+    renderProducts();
+  });
+});
+
+document.getElementById("search")
+  .addEventListener("input", renderProducts);
+
+function setupWhatsApp(id, message) {
+  const element = document.getElementById(id);
+
+  element.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    if (!/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
+      alert("Please add your correct WhatsApp number in the website code first.");
+      return;
+    }
+
+    window.open(whatsappLink(message), "_blank");
+  });
+}
+
+setupWhatsApp("heroWhatsApp", "Hello, I would like to enquire about your products.");
+setupWhatsApp("contactWhatsApp", "Hello, I would like to contact J P Surgicals.");
+setupWhatsApp("floatingWhatsApp", "Hello J P Surgicals, I need some information.");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+renderProducts();
+</script>
+
+</body>
+</html>
