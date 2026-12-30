@@ -452,7 +452,7 @@ footer p { margin: 5px; }
 // ====================================
 
 // Enter your WhatsApp number with country code.
-// Example format:919876178298
+// Example format: +91 XXXXXXXXXX
 // Do not include + or spaces.
 
 const WHATSAPP_NUMBER = "9876178298";
