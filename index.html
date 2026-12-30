@@ -352,7 +352,7 @@ footer p { margin: 5px; }
     </div>
     <div class="feature">
       <div class="emoji">🏥</div>
-      <h3>Orthopedic Range</h3>
+      <h3>Instruments and Orthopedic Range</h3>
       <p>Explore equipment and essentials.</p>
     </div>
     <div class="feature">
@@ -379,8 +379,8 @@ footer p { margin: 5px; }
 
   <div class="filters">
     <button class="active" data-category="All">All</button>
-    <button data-category="Surgical Equipments">Instruments</button>
-    <button data-category="Orthopedic Range">Equipment</button>
+    <button data-category="Surgical instruments range">Instruments</button>
+    <button data-category="Equipments">Equipments</button>
     <button data-category="Medical Disposables">Disposables</button>
   </div>
 
@@ -463,129 +463,154 @@ const SHOP_NAME = "J P Surgicals";
 const products = [
   {
     name: "BP MONITOR",
-    category: "Surgical Instruments",
+    category: "Equipments",
     description: "Enquire about Digital and manual."
   }, 
   {
     name: "Heating Pads and hot water bottles",
-    category: "Surgical Instruments",
+    category: "Equipments",
     description: "Enquire about digital water bottles and pads."
   }, 
   {
     name: "Thermometer",
-    category: "Surgical Instruments",
+    category: "Equipments",
     description: "Enquire about adultv and pedreatric thermometers."
   }, 
 {
     name: "Nebulizers",
-    category: "Surgical Instruments",
+    category: "Instruments",
     description: "Enquire about available different nebulizers."
   },
 {
     name: "air mattress",
-    category: "Hospital Equipment",
+    category: "Equipments",
     icon: "📟",
     description: "Enquire about comfort with back healing."
   },
   {
     name: "belts",
-    category: "Surgical Instruments",
+    category: "Equipments",
     description: "Enquire about available belts like abdominal, ls belts."
   },
   {
     name: "Wrist Wrap",
-    category: "Hospital Equipment",
+    category: "Equipments",
     description: "Enquire about when your wrist hurts."
   },
   {
     name: "Hot and Cold pack",
-    category: "Hospital Equipment",
+    category: "Equipments",
     description: "Enquire about medical equipment."
   },
   {
     name: "knee caps and arm slings",
-    category: "Surgical Instruments",
+    category: "Equipments",
     description: "Enquire about available knee supporters and arm supporters."
   },
   {
     name: "neck collar",
-    category: "Surgical Instruments",
+    category: "Equipments",
     description: "Enquire about neck suporter help while u travel, travel pillow,cervical collar."
   },
   {
     name: "Respiratory Exerciser",
-    category: "Surgical Instruments",
+    category: "Instruments",
     description: "Enquire when needed."
   },
   {
+    name: "Surgical scissors",
+    category: "Instruments",
+    description: "Enquire about available different sizes of scissors."
+  },
+  {
+    name: "Forceps",
+    category: "Instruments",
+    description: "Enquire about available different types and sizes of forceps."
+  },
+  {
+    name: "Gauze",
+    category: "Instruments",
+    description: "Enquire about availability."
+  },
+  {
+    name: "Sugical gowns",
+    category: "Instruments",
+    description: "Enquire about availabilty."
+  },
+  {
     name: "Suction Machine",
-    category: "Surgical Instruments",
+    category: "Instruments",
     description: "Enquire about available portable and other types of suction machines."
   },
   {
     name: "Walker",
-    category: "Surgical Instruments",
+    category: "Instruments",
     description: "Enquire about available types like foldable,non foldable."
   },
   {
     name: "Commode Chair",
-    category: "Surgical Instruments",
+    category: "Equipments",
     description: "Enquire about available types like foldable, wheel commode chair."
   },
   {
-    name: "steamers",
-    category: "Surgical Instruments",
+    name: "Steamers",
+    category: "Equipments",
     description: "Enquire about available different steamers portsble available."
   },
   {
-    name: "hemoglobin check",
-    category: "Surgical Instruments",
+    name: "Hemoglobin Check",
+    category: "Equipments",
     description: "Enquire about heamoglobin rush."
   },
   {
-    name: "lancets",
-    category: "Surgical Instruments",
+    name: "Lancets",
+    category: "Medical Disposables",
     description: "Enquire about available when blood glucose needs monitoring."
   },
   {
+    name: "PPE kits",
+    category: "Medical Disposables",
+    description: "Enquire about available personal protective equipment kits."
+  },
+  {
     name: "Comforter pillow",
-    category: "Hospital Equipment",
+    category: "Equipments",
     description: "Enquire about pillows when neck screams help."
   },
   {
     name: "Wheelchairs",
-    category: "Hospital Equipment",
+    category: "Equipments",
     icon: "♿",
     description: "Enquire about wheelchair availability."
   },
   {
     name: "Bed Pans",
-    category: "Hospital Equipment",
+    category: "Equipments",
     description: "Enquire about BED PANS used in hospitals."
   },
   {
-    name: "breast pump",
-    category: "Hospital Equipment",
+    name: "Breast Pump",
+    category: "Equipments",
     description: "Enquire about meternity items manual and electric."
   },
   {
-    name: "Fetal doppler",
-    category: "Hospital Equipment",
+    name: "Fetal Doppler",
+    category: "Equipments",
     description: "Enquire about medical maternity items."
   },
   {
     name: "Electric Heating pads",
-    category: "Hospital Equipment",
+    category: "Equipments",
     description: "Enquire about different heating pads."
   },
   {
-    name: "back supporter",
-    category: "Hospital Equipment",
+    name: "Back Supporter",
+    category: "Equipments",
     description: "Enquire about Bed comforter, chair back cushion."
   },
   {
     name: "Oximeters",
-    category: "Hospital Equipment",
+    category: "Equipments",
     icon: "📟",
     description: "Enquire about medical monitoring equipment."
   },
@@ -594,6 +619,18 @@ const products = [
     category: "Medical Disposables",
     icon: "",
     description: "Enquire about available Gloves."
+  },
+  {
+    name: "Cannula Fixator",
+    category: "Medical Disposables",
+    icon: "",
+    description: "Enquire about availability."
+  },
+  {
+    name: "IV Cannula",
+    category: "Medical Disposables",
+    icon: "",
+    description: "Enquire about available Cannula."
   },
    {
     name: "Diapers and On beds underpads",
