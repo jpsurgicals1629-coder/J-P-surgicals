@@ -476,7 +476,7 @@ const products = [
   {
     name: "BP MONITOR",
     category: "Equipments",
-    image: "bp-monitor.jpg.png",
+    image: "image/bp-monitor.jpg.png",
     description: "Enquire about Digital and manual."
   }, 
   {
@@ -488,13 +488,13 @@ const products = [
   {
     name: "Thermometer",
     category: "Equipments",
-    image: "digital thermometer.jpg.png",
+    image: "image/digital thermometer.jpg.png",
     description: "Enquire about adultv and pedreatric thermometers."
   }, 
 {
     name: "Nebulizers",
     category: "Instruments",
-    image: "nebulizer.jpg.png",
+    image: "image/nebulizer.jpg.png",
     description: "Enquire about available different nebulizers."
   },
 {
@@ -731,7 +731,7 @@ function askAbout(productName) {
 
 let activeCategory = "All";
 
-function renderProducts() {
+function renderProducts() 
   const grid = document.getElementById("productGrid");
   const search = document.getElementById("search")
     .value.toLowerCase().trim();
@@ -799,39 +799,11 @@ document.getElementById("productGrid")
    }
   }); 
 
-   grid.innerHTML = filtered.map(product => `
-  <article class="product">
-
-    <div class="product-image">
-      ${
-        product.image
-        ? `<img
-             src="${product.image}"
-             alt="${product.name}"
-             loading="lazy"
-             onerror="this.style.display='none';
-             this.nextElementSibling.style.display='block';"
-           >`
-        : ''
-      }
-
       <div class="image-placeholder"
            style="display:${product.image ? 'none' : 'block'}">
         Product photograph coming soon
       </div>
-    </div>
-
-    <h3>${product.name}</h3>
-
-    <p>${product.description}</p>
-
-    <button class="btn blue enquire"
-      data-product="${encodeURIComponent(product.name)}">
-      Enquire on WhatsApp
-    </button>
-
-  </article>
-`).join("");
+    
 
 document.getElementById("productGrid")
   .addEventListener("click", function(event) {
