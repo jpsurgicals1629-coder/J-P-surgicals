@@ -737,19 +737,67 @@ function renderProducts() {
     .value.toLowerCase().trim();
 
   const filtered = products.filter(product => {
-    const categoryMatch = activeCategory === "All" ||
+    const categoryMatch =
+      activeCategory === "All" ||
       product.category === activeCategory;
 
-    const searchMatch = product.name.toLowerCase().includes(search) ||
+    const searchMatch =
+      product.name.toLowerCase().includes(search) ||
       product.category.toLowerCase().includes(search);
 
     return categoryMatch && searchMatch;
   });
 
   if (filtered.length === 0) {
-    grid.innerHTML = '<p class="empty">No matching products found.</p>';
+    grid.innerHTML =
+      '<p class="empty">No matching products found.</p>';
     return;
   }
+
+  grid.innerHTML = filtered.map(product => `
+    <article class="product">
+      <div class="product-image">
+        ${
+          product.image
+          ? `<img src="${product.image}"
+              alt="${product.name}"
+              loading="lazy"
+              onerror="this.style.display='none';
+              this.nextElementSibling.style.display='block';">`
+          : ''
+        }
+
+        <div class="image-placeholder"
+          style="display:${product.image ? 'none' : 'block'}">
+          Product photograph coming soon
+        </div>
+      </div>
+
+      <h3>${product.name}</h3>
+      <p>${product.description}</p>
+
+      <button class="btn blue enquire"
+        data-product="${encodeURIComponent(product.name)}">
+        Enquire on WhatsApp
+      </button>
+    </article>
+  `).join("");
+}
+
+// Add this ONCE outside renderProducts()
+document.getElementById("productGrid")
+  .addEventListener("click", function(event) {
+    const button = event.target.closest(".enquire");
+
+    if (button) {
+      askAbout(decodeURIComponent(button.dataset.product));
+    }
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<p class="empty">No matching products found.</p>';
+    return;
+   }
+  }); 
 
    grid.innerHTML = filtered.map(product => `
   <article class="product">
@@ -791,7 +839,6 @@ document.getElementById("productGrid")
     if (button) {
       askAbout(decodeURIComponent(button.dataset.product));
     }
-  });
 
 document.querySelectorAll(".filters button").forEach(button => {
   button.addEventListener("click", () => {
@@ -801,8 +848,7 @@ document.querySelectorAll(".filters button").forEach(button => {
     button.classList.add("active");
     activeCategory = button.dataset.category;
     renderProducts();
-  });
-});
+  }
 
 document.getElementById("search")
   .addEventListener("input", renderProducts);
